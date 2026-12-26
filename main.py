@@ -1,39 +1,53 @@
-"""Umbrella excuse entry: one sentence, written to /output/entry.txt.
+"""One-sentence umbrella excuse, written to /output/entry.txt.
 
-The competition gate is UTF-8 text of 1 to 200 characters, a single
-sentence in the umbrella's own voice, with no title or explanation.
+Gate: UTF-8, 1-200 characters, a single sentence spoken by the
+umbrella itself, no title, list, or explanation around it.
 """
 
 import os
 
-# The umbrella pleads guilty and sends the invoice instead. The price
-# tag is the quality contract, three years left dripping behind the
-# coats is the neglect that actually kills cheap umbrellas, and
-# sprinting one-handed into a crosswind while guarding the coffee —
-# not the umbrella — is the betrayal. The closing clause reframes
-# the fold as honest value, so the punchline is the last thing read.
+# The umbrella pleads guilty and sends the invoice instead. The
+# $4.99 gas-station price tag is the quality contract the owner
+# actually signed, three years left dripping behind the coats is
+# the neglect that genuinely kills cheap umbrellas (stored wet,
+# ribs rusting in the dark), and sprinting one-handed into a
+# crosswind while shielding the coffee -- not the umbrella -- is
+# the betrayal: the drink got a bodyguard, the umbrella got the
+# wind. The closing clause reframes the fold as honest value for
+# money, so the punchline is the last thing read.
 ENTRY = (
-    "In my defence, I'm a $4.99 gas-station umbrella you left dripping "
-    "behind the coats for three years, then sprinted one-handed into "
-    "a crosswind guarding your coffee — I folded exactly as priced."
+    "In my defence, I'm a $4.99 gas-station umbrella you left "
+    "dripping behind the coats for three years, then sprinted "
+    "one-handed into a crosswind shielding your coffee "
+    "— I folded exactly as priced."
 )
+
+
+def check_entry(text):
+    """Fail loudly if the entry would break the competition gate."""
+    if not 1 <= len(text) <= 200:
+        raise ValueError(f"entry length {len(text)} outside 1..200")
+    if "\n" in text or text.strip() != text or "  " in text:
+        raise ValueError("entry must be one line, no padding")
+    if not text.endswith("."):
+        raise ValueError("entry must end as a sentence")
+    return text
 
 
 def write_entry():
     """Write ENTRY to /output/entry.txt, falling back to ./output."""
-    assert 1 <= len(ENTRY) <= 200, len(ENTRY)
-    assert "\n" not in ENTRY and ENTRY.strip() == ENTRY
-    assert ENTRY.endswith(".")
+    text = check_entry(ENTRY)
+    last_error = None
     for directory in ("/output", "output"):
         try:
             os.makedirs(directory, exist_ok=True)
             path = os.path.join(directory, "entry.txt")
             with open(path, "w", encoding="utf-8") as handle:
-                handle.write(ENTRY)
+                handle.write(text)
             return path
-        except OSError:
-            continue
-    raise OSError("could not write entry.txt")
+        except OSError as error:
+            last_error = error
+    raise OSError("could not write entry.txt") from last_error
 
 
 if __name__ == "__main__":
