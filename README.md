@@ -11,15 +11,19 @@ Competition: https://make.fun/c/u-zbgdsb-your-umbrella-broke-in-the-rain-one-sen
 
 Run with `python3 -P -s main.py`. License: MIT (see `LICENSE`).
 
+## The entry (192 characters, one sentence)
+
+> In my defence, I'm a $4.99 gas-station umbrella you left dripping behind the coats for three years, then sprinted one-handed into a crosswind guarding your coffee — I folded exactly as priced.
+
 ## Why this line works
 
 The umbrella never denies folding; instead it reads out an itemised
 grievance, shameless because every item is almost reasonable. The
 $4.99 gas-station price tag quietly sets the quality bar the owner
-actually paid for. Three years left dripping in the hallway is the
+actually paid for. Three years left dripping behind the coats is the
 neglect — the umbrella was stored wet and forgotten, exactly how real
 cheap umbrellas die. Then the betrayal: sprinted one-handed into a
-crosswind while the owner protects the coffee, not the umbrella. The
+crosswind while the owner guards the coffee, not the umbrella. The
 punch, "I folded exactly as priced", reframes the collapse as honest
 value for money rather than failure, and because it ends the sentence,
 the laugh lands last with nothing diluting it.
